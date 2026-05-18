@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CHI Learning Hub — Staff orientation (demo)</title>
+  <meta name="description" content="Educational demo styled after Children’s Health Ireland — orientation-style learning hub for paediatric care themes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://www.childrenshealthireland.ie" crossorigin />
+  <link rel="preconnect" href="https://media.childrenshealthireland.ie" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Palette aligned with childrenshealthireland.ie (blues / greens / slate) */
+      --bg-app: #eef1f4;
+      --bg-panel: #ffffff;
+      --border: rgba(72, 81, 89, 0.12);
+      --text: #1a2332;
+      --text-muted: #485159;
+      --accent: #2460a7;
+      --accent-soft: rgba(36, 96, 167, 0.12);
+      --accent-green: #417e3a;
+      --accent-green-soft: rgba(65, 126, 58, 0.14);
+      --accent-2: #da532c;
+      --accent-2-soft: rgba(218, 83, 44, 0.12);
+      --chi-teal: #5bbad5;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-sm: 0 1px 2px rgba(72, 81, 89, 0.06);
+      --shadow-md: 0 8px 24px rgba(72, 81, 89, 0.1);
+      --font-sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--text);
+      background: var(--bg-app);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: none; background: none; }
+
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .skip:focus {
+      left: 12px; top: 12px; width: auto; height: auto;
+      padding: 10px 14px; background: #fff; border-radius: 8px;
+      box-shadow: var(--shadow-md); z-index: 9999;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ---------- Sticky header (CHI-style: light bar + brand blue) ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #fff;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 0 rgba(72, 81, 89, 0.06);
+    }
+    .header-bar {
+      max-width: none;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px clamp(20px, 4vw, 72px);
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: clamp(20px, 4vw, 56px);
+      min-width: 0;
+      flex: 1;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .brand img {
+      height: 48px;
+      width: auto;
+      display: block;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+      flex: 1;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .header-nav::-webkit-scrollbar { display: none; }
+
+    .header-nav a {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-transform: none;
+      color: var(--text-muted);
+      white-space: nowrap;
+      border-radius: 8px;
+      transition: color 0.15s, background 0.15s;
+      flex-shrink: 0;
+    }
+    .header-nav a:hover {
+      color: var(--text);
+      background: var(--bg-app);
+    }
+    .header-nav a.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: inset 0 -3px 0 0 var(--accent);
+    }
+    .header-nav a.nav-external {
+      color: var(--accent);
+      margin-left: 8px;
+      padding-left: 18px;
+      border-left: 1px solid var(--border);
+      border-radius: 0 8px 8px 0;
+    }
+    .header-nav a.nav-external:hover {
+      color: #1a4d86;
+      background: var(--accent-soft);
+    }
+    .header-nav a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .header-end {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+
+    /* ---------- Full-width banner (below navbar) ---------- */
+    .page-banner {
+      position: relative;
+      width: 100%;
+      min-height: min(58vh, 620px);
+      max-height: 720px;
+      display: grid;
+      align-items: end;
+      background: #1a2f45;
+    }
+    .page-banner__media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .page-banner__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+      display: block;
+    }
+    .page-banner__media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(26, 35, 50, 0.35) 0%, rgba(36, 96, 167, 0.45) 45%, rgba(26, 47, 69, 0.88) 100%);
+      pointer-events: none;
+    }
+    .page-banner__content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: clamp(28px, 5vw, 56px) clamp(20px, 5vw, 72px);
+    }
+    .page-banner__inner {
+      max-width: 640px;
+    }
+    .page-banner__eyebrow {
+      margin: 0 0 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.75);
+    }
+    .page-banner h2 {
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: #fff;
+    }
+    .page-banner__lead {
+      margin: 0 0 22px;
+      font-size: clamp(15px, 1.35vw, 17px);
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 52ch;
+    }
+    .page-banner__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-banner-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      background: var(--accent-green);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(65, 126, 58, 0.35);
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+    .btn-banner-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(65, 126, 58, 0.42);
+    }
+    .btn-banner-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-banner-ghost:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .search {
+      width: 260px;
+      max-width: 32vw;
+      min-width: 160px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0 14px 0 16px;
+      height: 42px;
+      flex-shrink: 0;
+      color: var(--text-muted);
+    }
+    .search input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      outline: none;
+      min-width: 0;
+      color: var(--text);
+    }
+    .search input::placeholder {
+      color: rgba(72, 81, 89, 0.55);
+    }
+    .search kbd {
+      display: none;
+    }
+    .icon-btn {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .icon-btn:hover {
+      background: var(--bg-app);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .avatar {
+      width: 40px; height: 40px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(36, 96, 167, 0.2);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+    }
+
+    .content {
+      max-width: 1360px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 32px clamp(22px, 4vw, 40px) 52px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      flex: 1;
+    }
+
+    main#main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+
+    .hero-card {
+      background: var(--bg-panel);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .hero > .hero-card:first-child .hero-visual {
+      flex: 1 1 auto;
+    }
+    .hero-visual {
+      position: relative;
+      min-height: 0;
+      background:
+        linear-gradient(165deg, rgba(255, 255, 255, 0.55) 0%, transparent 42%),
+        linear-gradient(
+          135deg,
+          #eef6f3 0%,
+          #f5faf8 38%,
+          #f0f4f8 72%,
+          #eef1f6 100%
+        );
+    }
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        ellipse 95% 80% at 85% -15%,
+        rgba(36, 96, 167, 0.12) 0%,
+        transparent 55%
+      );
+    }
+    .hero-visual-inner {
+      position: relative;
+      z-index: 1;
+      padding: 22px 28px 24px;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      justify-content: flex-start;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-visual .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(12, 31, 46, 0.1);
+      color: var(--text-muted);
+    }
+    .hero-visual .pill.accent {
+      background: var(--accent-green-soft);
+      border-color: rgba(65, 126, 58, 0.28);
+      color: #2d5a28;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin: 0;
+      line-height: 1.15;
+      max-width: 22ch;
+      color: var(--text);
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 4px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(36, 96, 167, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-ghost {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover {
+      background: var(--bg-app);
+      border-color: rgba(36, 96, 167, 0.35);
+    }
+
+    .hero-side {
+      padding: 22px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .stat-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .stat {
+      padding: 12px 12px 10px;
+      border-radius: 14px;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+    }
+    .stat .val {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .stat .lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .continue {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .continue-head {
+      padding: 12px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: linear-gradient(180deg, #fafbfc, #fff);
+      border-bottom: 1px solid var(--border);
+    }
+    .continue-body {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 14px;
+      padding: 14px;
+      align-items: center;
+    }
+    @media (max-width: 520px) {
+      .continue-body { grid-template-columns: 1fr; }
+    }
+    .thumb {
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: #dfe6eb center / cover no-repeat;
+      background-image: url("https://media.childrenshealthireland.ie/images/nch2.2e16d0ba.fill-800x450.jpg");
+    }
+    .continue-body h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .continue-body p {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .progress {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-app);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress > span {
+      display: block;
+      height: 100%;
+      width: 62%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), #1a4d86);
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* ---------- Section headers ---------- */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px 28px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .section-head p {
+      margin: 6px 0 0;
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 62ch;
+      line-height: 1.55;
+    }
+    .link-inline {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .link-inline:hover { text-decoration: underline; }
+
+    .courses-block {
+      max-width: none;
+      width: 100%;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ---------- Course list: horizontal rows (LMS-style) ---------- */
+    .course-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .course--row {
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      background: var(--bg-panel);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: box-shadow 0.18s;
+    }
+    .course--row:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .course-thumb {
+      width: clamp(220px, 24vw, 300px);
+      min-width: 220px;
+      min-height: 124px;
+      flex-shrink: 0;
+      position: relative;
+      border-right: 1px solid var(--border);
+    }
+    /* Course row photos (Children’s Health Ireland media library) */
+    .course-thumb.thumb-chi {
+      background-color: #485159;
+      background-size: cover;
+      background-position: center;
+    }
+    .thumb-chi--nchi {
+      background-image: url("https://media.childrenshealthireland.ie/images/NCHI_Overview.2e16d0ba.fill-520x290.png");
+    }
+    .thumb-chi--temple {
+      background-image: url("https://media.childrenshealthireland.ie/images/tsmc-2__9s80M9B.2e16d0ba.fill-520x290.jpg");
+    }
+    .thumb-chi--tallaght {
+      background-image: url("https://media.childrenshealthireland.ie/images/Tallaght_0523-opt-2.2e16d0ba.fill-520x290.jpg");
+    }
+
+    .course-main {
+      flex: 1;
+      min-width: 0;
+      padding: 16px 18px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+    .course-row-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .course-cat {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .course-collapse {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-app);
+      color: var(--text-muted);
+      font-size: 18px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: default;
+      flex-shrink: 0;
+      padding: 0;
+      margin: 0;
+      font-family: inherit;
+    }
+
+    .course-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+    }
+    .course--row h3 {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .course-badge {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .course-badge--open {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+    .course-badge--progress {
+      background: #dbeafe;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+    }
+    .course-badge--muted {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+    }
+
+    .course-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .course-progress {
+      flex: 1;
+      min-width: 140px;
+      max-width: 320px;
+      height: 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .course-progress > span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), #1a4d86);
+      transition: width 0.3s ease;
+    }
+    .course-progress-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .course-progress-label--muted {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .course-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .course-footer-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 700px) {
+      .course--row {
+        flex-direction: column;
+      }
+      .course-thumb {
+        width: 100%;
+        min-width: 0;
+        min-height: 120px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    .post-courses-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .faq-panel .faq-lead {
+      margin: 0 0 20px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg-panel);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .faq-item:hover {
+      border-color: rgba(36, 96, 167, 0.28);
+      box-shadow: var(--shadow-md);
+    }
+    .faq-item[open] {
+      border-color: rgba(36, 96, 167, 0.4);
+      box-shadow: 0 8px 28px rgba(36, 96, 167, 0.1);
+    }
+    .faq-item summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      background: linear-gradient(180deg, #fafcfd 0%, #ffffff 100%);
+      user-select: none;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::marker { content: ""; }
+    .faq-item summary::after {
+      content: "";
+      flex-shrink: 0;
+      width: 9px;
+      height: 9px;
+      border-right: 2px solid var(--accent);
+      border-bottom: 2px solid var(--accent);
+      transform: rotate(45deg);
+      transition: transform 0.22s ease;
+      margin-top: -4px;
+    }
+    .faq-item[open] summary::after {
+      transform: rotate(-135deg);
+      margin-top: 4px;
+    }
+    .faq-item summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+    .faq-answer {
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    .faq-answer p {
+      margin: 0;
+      padding-top: 16px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    #faqs .panel-pad > h3 {
+      text-align: center;
+    }
+    #faqs .faq-item summary {
+      position: relative;
+      justify-content: center;
+      text-align: center;
+      padding-left: 44px;
+      padding-right: 44px;
+    }
+    #faqs .faq-item summary::after {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      margin-top: 0;
+      transform: translateY(-50%) rotate(45deg);
+    }
+    #faqs .faq-item[open] summary::after {
+      transform: translateY(-50%) rotate(-135deg);
+      margin-top: 0;
+    }
+    #faqs .faq-answer {
+      text-align: center;
+    }
+    #faqs .faq-answer p {
+      text-align: center;
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .panel-pad { padding: 22px 22px 20px; }
+    .panel h3 {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+    .panel p, .panel li {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+    .panel p { margin: 0 0 12px; }
+    .panel ul { margin: 0; padding-left: 18px; }
+    .panel li { margin-bottom: 8px; }
+
+    .callout {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+    .callout strong { color: var(--text); }
+
+    /* Learning path — CHI-aligned panel */
+    #path.learning-path {
+      overflow: hidden;
+      border-color: rgba(36, 96, 167, 0.18);
+      box-shadow:
+        0 10px 40px rgba(36, 96, 167, 0.08),
+        var(--shadow-sm);
+      background:
+        linear-gradient(152deg, rgba(238, 245, 252, 0.98) 0%, rgba(255, 255, 255, 0.95) 48%, #f4f6f8 100%),
+        radial-gradient(100% 70% at 100% -10%, rgba(36, 96, 167, 0.08) 0%, transparent 52%),
+        radial-gradient(80% 50% at -5% 110%, rgba(72, 81, 89, 0.05) 0%, transparent 48%);
+    }
+    #path .panel-pad {
+      text-align: center;
+    }
+    #path .learning-path__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      margin-bottom: 6px;
+      justify-content: center;
+    }
+    #path .learning-path__meta-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #1a4d86;
+      border: 1px solid rgba(36, 96, 167, 0.2);
+    }
+    #path .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(12px, 2.2vw, 20px);
+      margin-top: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 900px) {
+      #path .timeline {
+        grid-template-columns: 1fr;
+      }
+    }
+    #path .tl-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      padding: 20px 16px 22px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(36, 96, 167, 0.12);
+      border-top: 3px solid var(--accent);
+      box-shadow: 0 2px 14px rgba(72, 81, 89, 0.06);
+    }
+    #path .tl-body {
+      width: 100%;
+      max-width: none;
+      margin: 0 auto;
+      text-align: center;
+    }
+    #path .tl-marker {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, #2d6db8 0%, #1a4d86 100%);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 4px 16px rgba(36, 96, 167, 0.32);
+    }
+    #path .tl-num { line-height: 1; }
+    #path .tl-item h4 {
+      margin: 0 0 6px;
+      font-size: clamp(13px, 1.35vw, 15px);
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    #path .tl-item p {
+      margin: 0;
+      font-size: clamp(12px, 1.2vw, 14px);
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 720px) {
+      .header-bar {
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 16px;
+        padding-bottom: 16px;
+        gap: 16px;
+      }
+      .header-left {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .header-nav {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 2px;
+      }
+      .header-end {
+        align-self: flex-end;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      .search {
+        width: min(240px, 100%);
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-bar { padding-inline: clamp(16px, 4vw, 24px); }
+    }
+
+    .site-attribution {
+      margin-top: 8px;
+      padding: 16px clamp(22px, 4vw, 40px) 20px;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--bg-panel);
+    }
+    .site-attribution a {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .site-attribution a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="app">
+    <header class="site-header">
+      <div class="header-bar">
+        <div class="header-left">
+          <a class="brand" href="#dashboard" aria-label="Home — Children’s Health Ireland learning hub (demo)">
+            <img
+              src="https://www.childrenshealthireland.ie/static/images/logo.2f2681a198e0.png"
+              alt="Children’s Health Ireland"
+              width="200"
+              height="48"
+              decoding="async"
+            />
+          </a>
+          <nav class="header-nav" aria-label="Main navigation">
+            <a class="active" href="#dashboard">Home</a>
+            <a href="#courses">My courses</a>
+            <a href="#path">Learning path</a>
+            <a href="#faqs">FAQs</a>
+            <a class="nav-external" href="https://www.childrenshealthireland.ie/" target="_blank" rel="noopener noreferrer">CHI.ie</a>
+          </nav>
+        </div>
+        <div class="header-end">
+          <div class="search" role="search">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/></svg>
+            <input type="search" placeholder="Search…" aria-label="Search" />
+          </div>
+          <button class="icon-btn" type="button" aria-label="Notifications">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 7 3 7H3s3 0 3-7"/><path d="M10 21h4"/></svg>
+          </button>
+          <div class="avatar" title="Demo learner">LC</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="main">
+      <main id="main">
+        <section class="page-banner" id="dashboard" aria-labelledby="banner-heading">
+          <div class="page-banner__media">
+            <img
+              src="https://media.childrenshealthireland.ie/images/Nurse_with_child_new_updated.2e16d0ba.fill-1830x690.jpg"
+              alt="Nurse with a child — care at Children’s Health Ireland"
+              width="1830"
+              height="690"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+          <div class="page-banner__content">
+            <div class="page-banner__inner">
+              <h2 id="banner-heading">Transforming children’s health</h2>
+              <p class="page-banner__lead">
+                Putting children and young people’s health first — this demo learning hub mirrors the tone of Children’s Health Ireland and supports orientation to the national network, shared campus, and CHI locations.
+              </p>
+              <div class="page-banner__actions">
+                <a class="btn-banner-primary" href="#courses">Browse courses</a>
+                <a class="btn-banner-ghost" href="https://www.childrenshealthireland.ie/" target="_blank" rel="noopener noreferrer">Visit CHI.ie</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="content">
+
+        <section class="hero" aria-labelledby="hero-heading">
+          <div class="hero-card">
+            <div class="hero-visual">
+              <div class="hero-visual-inner">
+                <div class="pill-row">
+                  <span class="pill accent">National Model of Care</span>
+                  <span class="pill">Shared campus</span>
+                </div>
+                <h1 id="hero-heading">One network. One standard of paediatric care.</h1>
+                <div class="hero-cta">
+                  <a class="btn btn-primary" href="#courses">Continue orientation</a>
+                  <a class="btn btn-ghost" href="#path">View learning path</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card hero-side">
+            <div class="stat-grid">
+              <div class="stat">
+                <div class="val">62%</div>
+                <div class="lbl">Track progress</div>
+              </div>
+              <div class="stat">
+                <div class="val">3</div>
+                <div class="lbl">Core modules</div>
+              </div>
+              <div class="stat">
+                <div class="val">6</div>
+                <div class="lbl">Enrolled Courses</div>
+              </div>
+            </div>
+            <div class="continue">
+              <div class="continue-head">Resume</div>
+              <div class="continue-body">
+                <div class="thumb" role="img" aria-label="National Children’s Hospital Ireland — illustrative image from CHI"></div>
+                <div>
+                  <h3>Model of Care in practice</h3>
+                  <p>How the new hospital integrates with CHI at Connolly, CHI at Tallaght, and regional hospitals — including consultant-led urgent care and diagnostics.</p>
+                  <div class="progress" aria-hidden="true"><span></span></div>
+                  <div class="progress-meta">
+                    <span>Module 2 of 3</span>
+                    <span>~18 min left</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="courses-block">
+
+        <div class="section-head" id="courses">
+          <h2>Your courses</h2>
+        </div>
+
+        <div class="course-list" role="list">
+          <article class="course course--row" role="listitem">
+            <div class="course-thumb thumb-chi thumb-chi--nchi" aria-hidden="true"></div>
+            <div class="course-main">
+              <div class="course-row-head">
+                <span class="course-cat">Foundation</span>
+                <span class="course-collapse" aria-hidden="true">−</span>
+              </div>
+              <div class="course-title-row">
+                <h3>National Model of Care network</h3>
+                <span class="course-badge course-badge--open">Available</span>
+              </div>
+              <div class="course-progress-wrap">
+                <div class="course-progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress">
+                  <span style="width: 0%;"></span>
+                </div>
+                <span class="course-progress-label course-progress-label--muted">0% complete</span>
+              </div>
+              <p class="course-desc">Why the new children’s hospital sits at the epicentre of a national network — and how comprehensive paediatric care reaches children and young people across Ireland.</p>
+              <div class="course-footer-meta">
+                <span>25 min · 4 lessons</span>
+                <span class="course-badge course-badge--muted">Not started</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="course course--row" role="listitem">
+            <div class="course-thumb thumb-chi thumb-chi--temple" aria-hidden="true"></div>
+            <div class="course-main">
+              <div class="course-row-head">
+                <span class="course-cat">Clinical</span>
+                <span class="course-collapse" aria-hidden="true">−</span>
+              </div>
+              <div class="course-title-row">
+                <h3>Shared campus with St. James’s</h3>
+                <span class="course-badge course-badge--open">Available</span>
+              </div>
+              <div class="course-progress-wrap">
+                <div class="course-progress" role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress">
+                  <span style="width: 42%;"></span>
+                </div>
+                <span class="course-progress-label">42% complete</span>
+              </div>
+              <p class="course-desc">Co-location with a model 4 adult hospital: breadth and depth of subspecialties, better clinical outcomes, operational efficiency, and an improved experience for families and staff.</p>
+              <div class="course-footer-meta">
+                <span>32 min · 5 lessons</span>
+                <span class="course-badge course-badge--progress">In progress</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="course course--row" role="listitem">
+            <div class="course-thumb thumb-chi thumb-chi--tallaght" aria-hidden="true"></div>
+            <div class="course-main">
+              <div class="course-row-head">
+                <span class="course-cat">Experience</span>
+                <span class="course-collapse" aria-hidden="true">−</span>
+              </div>
+              <div class="course-title-row">
+                <h3>Satellites &amp; urgent care pathways</h3>
+                <span class="course-badge course-badge--open">Available</span>
+              </div>
+              <div class="course-progress-wrap">
+                <div class="course-progress" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress">
+                  <span style="width: 68%;"></span>
+                </div>
+                <span class="course-progress-label">68% complete</span>
+              </div>
+              <p class="course-desc">CHI at Connolly and CHI at Tallaght as paediatric outpatients and urgent care centres: consultant-led emergency care, observation beds, and modern diagnostic imaging for the Greater Dublin Area.</p>
+              <div class="course-footer-meta">
+                <span>28 min · 4 lessons</span>
+                <span class="course-badge course-badge--due">Due this week</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        </div>
+
+        <div class="post-courses-stack">
+          <div class="panel faq-panel" id="faqs">
+            <div class="panel-pad">
+              <h3>Frequently asked questions</h3>
+              <div class="faq-list">
+                <details class="faq-item">
+                  <summary>Is the training going to be role specific?</summary>
+                  <div class="faq-answer">
+                    <p>All training is designed to meet the needs of each role.</p>
+                  </div>
+                </details>
+                <details class="faq-item">
+                  <summary>Do I get a certificate once the course is complete?</summary>
+                  <div class="faq-answer">
+                    <p>A certificate confirming course completion will be displayed on your profile.</p>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel learning-path" id="path">
+            <div class="panel-pad">
+              <h3>Your learning path</h3>
+              <div class="learning-path__meta">
+                <span class="learning-path__meta-chip">3 guided steps</span>
+                <span class="learning-path__meta-chip">Knowledge checks</span>
+                <span class="learning-path__meta-chip">Manager assignments</span>
+              </div>
+              <div class="timeline" role="list">
+                <div class="tl-item" role="listitem">
+                  <div class="tl-marker" aria-hidden="true"><span class="tl-num">1</span></div>
+                  <div class="tl-body">
+                    <h4>Network map &amp; accountability</h4>
+                    <p>Understand the hub-and-spoke model, referral logic, and how regional centres extend reach beyond Dublin.</p>
+                  </div>
+                </div>
+                <div class="tl-item" role="listitem">
+                  <div class="tl-marker" aria-hidden="true"><span class="tl-num">2</span></div>
+                  <div class="tl-body">
+                    <h4>Campus clinical interfaces</h4>
+                    <p>Adult–paediatric interfaces, escalation pathways, and shared infrastructure on the St. James’s campus.</p>
+                  </div>
+                </div>
+                <div class="tl-item" role="listitem">
+                  <div class="tl-marker" aria-hidden="true"><span class="tl-num">3</span></div>
+                  <div class="tl-body">
+                    <h4>Satellite urgent care standards</h4>
+                    <p>Equipment, staffing, and scope for consultant-led urgent care aligned to CHI at Connolly / Tallaght.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <p class="site-attribution">
+          Educational layout demo only. Imagery and logo are served from
+          <a href="https://www.childrenshealthireland.ie/" target="_blank" rel="noopener noreferrer">Children’s Health Ireland</a>
+          for visual alignment — not an official CHI product.
+        </p>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var navItems = document.querySelectorAll(".header-nav a[href^='#']");
+      var sections = document.querySelectorAll("main [id]");
+
+      function onScroll() {
+        var offset = 130;
+        var y = window.scrollY + offset;
+        var current = "dashboard";
+        sections.forEach(function (sec) {
+          if (sec.id && sec.offsetTop <= y) current = sec.id;
+        });
+        navItems.forEach(function (a) {
+          var id = (a.getAttribute("href") || "").slice(1);
+          a.classList.toggle("active", id === current);
+        });
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>
